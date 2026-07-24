@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaSys-Solution</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="Style.css">
+   <link rel="stylesheet" href="login.css">
+
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+
+    <div class="top-nav">
+      <div class="top-container">
+
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="Logo NovaSys-Solution">
+          <span>
+            NovaSys
+            <small>SOLUTION</small>
+          </span>
+        </a>
+
+        <form class="search" role="search" aria-label="Recherche de produits">
+          <input type="text" placeholder="Rechercher un produit..." aria-label="Rechercher un produit">
+          <button type="submit" aria-label="Lancer la recherche">
+            <i class="fa fa-search" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="icons">
+
+          <i class="fa fa-store" role="button" tabindex="0" aria-label="Nos boutiques"></i>
+
+          <a href="login.html" aria-label="Mon compte">
+            <i class="fa fa-user" aria-hidden="true"></i>
+          </a>
+
+          <a href="tel:+22899980094" aria-label="Nous appeler">
+            <i class="fa fa-phone" aria-hidden="true"></i>
+          </a>
+
+          <!-- PANIER -->
+          <div class="cart-icon" id="openCart" role="button" tabindex="0" aria-label="Ouvrir le panier">
+            <i class="fa fa-cart-shopping" aria-hidden="true"></i>
+            <span class="cart-badge" id="cartCount">3</span>
+          </div>
+
+          <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+            <i class="fa fa-bars" aria-hidden="true"></i>
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+    <nav class="category-nav" id="categoryNav" aria-label="Catégories de produits">
+      <div class="category-container">
+
+        <a href="index.html"><div class="category">Accueil</div></a>
+        <a href="Categories.html"><div class="category">Ordinateurs</div></a>
+        <a href="Categories.html"><div class="category">TV</div></a>
+        <a href="Categories.html"><div class="category">Mode</div></a>
+        <a href="Categories.html"><div class="category">Chaussures</div></a>
+        <a href="Categories.html"><div class="category">Maison</div></a>
+        <a href="Categories.html"><div class="category">Beauté</div></a>
+        <a href="Categories.html"><div class="category">Gaming</div></a>
+        <a href="Categories.html"><div class="category">Sport</div></a>
+        <a href="Categories.html"><div class="category">Accessoires</div></a>
+
+      </div>
+    </nav>
+
+  </header>
+  <!-- ================= PANIER LATÉRAL ================= -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <aside class="cart-sidebar" id="cartSidebar" aria-label="Panier d'achat">
+
+    <div class="cart-header">
+      <h2>Mon Panier</h2>
+      <i class="fa fa-xmark close-cart" id="closeCart" role="button" tabindex="0" aria-label="Fermer le panier"></i>
+    </div>
+
+    <div class="cart-content">
+
+      <div class="cart-item" data-price="1250">
+        <img src="https://picsum.photos/100/100?201" alt="Samsung OLED 65 pouces">
+        <div class="cart-item-info">
+          <h4>Samsung OLED 65"</h4>
+          <p class="cart-price">1250 €</p>
+          <div class="quantity-box">
+            <button class="qty-btn minus" aria-label="Diminuer la quantité"><i class="fa fa-minus"></i></button>
+            <span class="qty">1</span>
+            <button class="qty-btn plus" aria-label="Augmenter la quantité"><i class="fa fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-item" data-price="980">
+        <img src="https://picsum.photos/100/100?202" alt="LG Smart TV 55 pouces">
+        <div class="cart-item-info">
+          <h4>LG Smart TV 55"</h4>
+          <p class="cart-price">980 €</p>
+          <div class="quantity-box">
+            <button class="qty-btn minus" aria-label="Diminuer la quantité"><i class="fa fa-minus"></i></button>
+            <span class="qty">1</span>
+            <button class="qty-btn plus" aria-label="Augmenter la quantité"><i class="fa fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-item" data-price="740">
+        <img src="https://picsum.photos/100/100?204" alt="Hisense UHD TV">
+        <div class="cart-item-info">
+          <h4>Hisense UHD TV</h4>
+          <p class="cart-price">740 €</p>
+          <div class="quantity-box">
+            <button class="qty-btn minus" aria-label="Diminuer la quantité"><i class="fa fa-minus"></i></button>
+            <span class="qty">1</span>
+            <button class="qty-btn plus" aria-label="Augmenter la quantité"><i class="fa fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cart-foote">
+
+      <div class="cart-total">
+        <span>Articles :</span>
+        <span id="totalItems">3</span>
+      </div>
+
+      <div class="cart-total">
+        <span>Total :</span>
+        <span id="totalPrice">2970 €</span>
+      </div>
+
+      <button class="checkout-btn" id="checkoutBtn">
+        <i class="fa fa-bag-shopping" aria-hidden="true"></i>
+        Passer la commande
+      </button>
+
+    </div>
+  </aside>
+
+<div class="login-container">
+
+  <div class="login-card">
+
+    <!-- LOGO -->
+    <div class="log">
+
+      <img src="logo.png" alt="logo">
+
+      <h1>NovaSys Shop</h1>
+
+      <p>Connectez-vous à votre espace</p>
+
+    </div>
+
+    <!-- FORM -->
+    <form>
+
+      <!-- IDENTIFIANT -->
+      <div class="form-group">
+
+        <label>Identifiant</label>
+
+        <div class="input-box">
+
+          <i class="fa fa-user"></i>
+
+          <input 
+            type="text"
+            placeholder="Entrez votre identifiant"
+            required
+          >
+
+        </div>
+
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+
+        <label>Mot de passe</label>
+
+        <div class="input-box">
+
+          <i class="fa fa-lock"></i>
+
+          <input 
+            type="password"
+            placeholder="Entrez votre mot de passe"
+            required
+          >
+
+        </div>
+
+      </div>
+
+      <!-- OPTIONS -->
+      <div class="form-options">
+
+        <div class="remember">
+
+          <input type="checkbox">
+
+          <span>Se souvenir</span>
+
+        </div>
+
+        <a href="#">
+          Mot de passe oublié ?
+        </a>
+
+      </div>
+
+      <!-- BUTTON -->
+        <button 
+  class="login-btn"
+  onclick="window.location.href='PageUtilisateurs.html'"
+>
+
+  <i class="fa fa-right-from-bracket"></i>
+  S'inscrire
+
+</button>
+
+    </form>
+
+    <!-- FOOTER -->
+    <div class="login-foote">
+
+      Vous n'avez pas de compte ?
+
+      <a href="sign.html">
+        Créer un compte
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+
+    <div class="footer-container">
+
+      <div class="footer-col">
+        <div class="footer-logo">
+          <img src="logo.png" alt="Logo NovaSys-Solution">
+          <span>NovaSys-Solution</span>
+        </div>
+        <p>
+          Solution moderne de gestion et e-commerce.
+          Performance, simplicité et innovation au service de votre entreprise.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Liens rapides</h3>
+        <a href="Acceuil.html">Accueil</a>
+        <a href="Categories.html">Produits</a>
+        <a href="Categories.html">Catégories</a>
+        <a href="#">Promotions</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="#">Centre d'aide</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+        <a href="#">Conditions</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p><i class="fa fa-envelope"></i> support@novasys.com</p>
+        <p><i class="fa fa-phone"></i> +228 99 98 00 94</p>
+
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://wa.me/22899980094" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 NovaSys-Solution - Tous droits réservés
+    </div>
+
+  </footer>
+
+
+<script>
+
+/* ================= OUVERTURE PANIER ================= */
+
+const openCart = document.getElementById("openCart");
+const closeCart = document.getElementById("closeCart");
+const cartSidebar = document.getElementById("cartSidebar");
+const cartOverlay = document.getElementById("cartOverlay");
+
+openCart.addEventListener("click", ()=>{
+
+  cartSidebar.classList.add("active");
+  cartOverlay.classList.add("active");
+
+});
+
+closeCart.addEventListener("click", ()=>{
+
+  cartSidebar.classList.remove("active");
+  cartOverlay.classList.remove("active");
+
+});
+
+cartOverlay.addEventListener("click", ()=>{
+
+  cartSidebar.classList.remove("active");
+  cartOverlay.classList.remove("active");
+
+});
+
+/* ================= GESTION QUANTITE ================= */
+
+const plusBtns = document.querySelectorAll(".plus");
+const minusBtns = document.querySelectorAll(".minus");
+
+plusBtns.forEach(btn=>{
+
+  btn.addEventListener("click", ()=>{
+
+    const cartItem = btn.closest(".cart-item");
+
+    const qtyElement = cartItem.querySelector(".qty");
+
+    let qty = parseInt(qtyElement.innerText);
+
+    qty++;
+
+    qtyElement.innerText = qty;
+
+    updateCart();
+
+  });
+
+});
+
+minusBtns.forEach(btn=>{
+
+  btn.addEventListener("click", ()=>{
+
+    const cartItem = btn.closest(".cart-item");
+
+    const qtyElement = cartItem.querySelector(".qty");
+
+    let qty = parseInt(qtyElement.innerText);
+
+    if(qty > 1){
+
+      qty--;
+
+      qtyElement.innerText = qty;
+
+      updateCart();
+
+    }
+
+  });
+
+});
+
+/* ================= TOTAL PANIER ================= */
+
+function updateCart(){
+
+  const cartItems = document.querySelectorAll(".cart-item");
+
+  let total = 0;
+
+  let totalItems = 0;
+
+  cartItems.forEach(item=>{
+
+    const price = parseInt(item.dataset.price);
+
+    const qty = parseInt(item.querySelector(".qty").innerText);
+
+    total += price * qty;
+
+    totalItems += qty;
+
+  });
+
+  document.getElementById("totalPrice").innerText = total + " €";
+
+  document.getElementById("totalItems").innerText = totalItems;
+
+  document.getElementById("cartCount").innerText = totalItems;
+
+}
+
+/* INITIALISATION */
+
+updateCart();
+
+   /* ================= MENU MOBILE (recherche + catégories) ================= */
+    const menuToggle = document.getElementById("menuToggle");
+    const search = document.querySelector(".search");
+    const categoryNav = document.getElementById("categoryNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = search.classList.toggle("mobile-open");
+      categoryNav.classList.toggle("mobile-open");
+      menuToggle.querySelector("i").className = isOpen ? "fa fa-xmark" : "fa fa-bars";
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+</script>
+
+</body>
+</html>
