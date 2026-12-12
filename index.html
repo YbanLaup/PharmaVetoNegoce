@@ -1,521 +1,807 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaSys-Solution</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#270f20">
+  <meta name="description" content="Une surprise d'anniversaire créée avec amour.">
+  <title>À l'infini, toi & moi ❤️</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="r.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+  <style>
+    :root {
+      --wine: #42182e;
+      --wine-dark: #210e1a;
+      --rose: #d58b9e;
+      --pink: #f4cbd4;
+      --cream: #fff5ed;
+      --gold: #d8b779;
+      --text-dark: #57283b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--wine-dark);
+      color: var(--cream);
+      font-family: "Poppins", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -40px;
+      color: var(--pink);
+      opacity: 0;
+      animation: floatUp linear forwards;
+      text-shadow: 0 0 12px #f4cbd477;
+    }
+
+    @keyframes floatUp {
+      15% { opacity: .75; }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .screen {
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      position: relative;
+    }
+
+    .hero {
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 38%, #70354c 0%, #42182e 48%, #210e1a 100%);
+    }
+
+    .hero-content { width: 100%; max-width: 760px; }
+
+    .eyebrow {
+      margin-bottom: 24px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      color: #f8d9df;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(64px, 13vw, 112px);
+      font-weight: normal;
+      line-height: 1.12;
+      text-shadow: 0 0 30px #f4cbd455;
+    }
+
+    .hero-subtitle {
+      margin: 20px 0 30px;
+      color: #eac4ce;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(15px, 3vw, 19px);
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .hero-heart, .final-heart {
+      color: #f2a7bd;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    .hero-heart {
+      margin: 15px 0 28px;
+      font-size: 48px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.18); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 27px;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      background: linear-gradient(120deg, #b86a83, #81405c);
+      box-shadow: 0 8px 30px #0003;
+      color: #fff;
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s, filter .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px #d58b9e55;
+      filter: brightness(1.08);
+    }
+
+    .small-note {
+      margin-top: 22px;
+      color: #dbaebc;
+      font-size: 10px;
+      letter-spacing: 2px;
+      line-height: 1.8;
+    }
+
+    .section {
+      position: relative;
+      padding: 85px 20px;
+      text-align: center;
+    }
+
+    .section-title {
+      margin-bottom: 14px;
+      color: var(--pink);
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(48px, 9vw, 76px);
+      font-weight: normal;
+    }
+
+    .section-description {
+      margin: 0 auto 42px;
+      color: #d8aab8;
+      font-size: 12px;
+      letter-spacing: .5px;
+      line-height: 1.9;
+    }
+
+    .hidden-section { display: none; }
+
+    #letterSection {
+      background: linear-gradient(180deg, #210e1a, #3b182c);
+    }
+
+    .letter {
+      position: relative;
+      max-width: 700px;
+      margin: auto;
+      padding: clamp(25px, 6vw, 58px);
+      border-radius: 5px;
+      background: linear-gradient(145deg, #fff7ed, #f2dfe0);
+      box-shadow: 0 20px 80px #0006;
+      color: var(--text-dark);
+      text-align: left;
+    }
+
+    .letter::before {
+      display: block;
+      margin-bottom: 20px;
+      color: #bd718b;
+      content: "♥";
+      font-size: 30px;
+      text-align: center;
+    }
+
+    .letter h2 {
+      margin-bottom: 25px;
+      color: #a34665;
+      font-family: "Great Vibes", cursive;
+      font-size: 50px;
+      font-weight: normal;
+      text-align: center;
+    }
+
+    .letter p {
+      margin-bottom: 19px;
+      font-family: "Playfair Display", serif;
+      font-size: 16px;
+      line-height: 2;
+      white-space: pre-line;
+    }
+
+    .letter p.emphasis {
+      color: #a34665;
+      font-size: 18px;
+      font-style: italic;
+    }
+
+    .signature {
+      margin-top: 28px;
+      color: #a34665;
+      font-family: "Great Vibes", cursive;
+      font-size: 38px;
+      text-align: right;
+    }
+
+    #memories {
+      background: #321326;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 28px;
+      width: 100%;
+      max-width: 1050px;
+      margin: auto;
+      align-items: start;
+    }
+
+    .memory-card {
+      overflow: hidden;
+      padding: 12px 12px 20px;
+      border-radius: 4px;
+      background: #fff5ed;
+      box-shadow: 0 15px 35px #0004;
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .memory-card:nth-child(odd) { transform: rotate(-1deg); }
+    .memory-card:nth-child(even) { transform: rotate(1deg); }
+
+    .memory-card:hover {
+      z-index: 1;
+      transform: translateY(-7px) rotate(0);
+      box-shadow: 0 20px 45px #0006;
+    }
+
+    .memory-media {
+      display: block;
+      width: 100%;
+      height: 270px;
+      border-radius: 3px;
+      background: #2a1421;
+      object-fit: cover;
+    }
+
+    .memory-card video {
+      object-fit: contain;
+    }
+
+    .memory-caption {
+      margin-top: 14px;
+      color: #74384e;
+      font-family: "Playfair Display", serif;
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .memory-type {
+      display: inline-block;
+      margin-top: 8px;
+      color: #a46a7d;
+      font-family: "Poppins", sans-serif;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    #counterSection {
+      background: linear-gradient(180deg, #321326, #210e1a);
+    }
+
+    .counter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 35px auto;
+    }
+
+    .counter-item {
+      min-width: 105px;
+      padding: 20px 17px;
+      border: 1px solid #b77b8d77;
+      border-radius: 12px;
+      background: #ffffff08;
+    }
+
+    .counter-item strong {
+      display: block;
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: 35px;
+      font-weight: 500;
+    }
+
+    .counter-item span {
+      color: #e5bdc8;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    #finalSection {
+      background: radial-gradient(circle, #70354c, #210e1a 75%);
+      text-align: center;
+    }
+
+    .final-heart {
+      margin: 22px;
+      font-size: 66px;
+    }
+
+    .final-message {
+      max-width: 720px;
+      margin: 28px auto;
+      color: #f5d9df;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(16px, 3vw, 20px);
+      font-style: italic;
+      line-height: 2;
+      white-space: pre-line;
+    }
+
+    .final-signature {
+      margin: 30px 0;
+      color: var(--gold);
+      font-family: "Great Vibes", cursive;
+      font-size: 55px;
+    }
+
+    .footer {
+      padding: 28px 15px;
+      background: #180b14;
+      color: #d4a4b4;
+      font-size: 10px;
+      letter-spacing: 2px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .reveal { animation: reveal 1s ease both; }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 68px 16px; }
+      .letter { padding: 27px 21px; }
+      .letter h2 { font-size: 43px; }
+      .letter p { font-size: 14px; line-height: 1.9; }
+      .memory-media { height: 245px; }
+      .counter-item { min-width: 88px; padding: 16px 12px; }
+      .counter-item strong { font-size: 29px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <div id="particles" aria-hidden="true"></div>
 
-  <!-- ================= NAVBAR ================= -->
-  <header class="navbar">
-
-    <div class="top-nav">
-      <div class="top-container">
-
-        <a href="Acceuil.html" class="logo">
-          <img src="logo.png" alt="Logo NovaSys-Solution">
-          <span>
-            NovaSys
-            <small>SOLUTION</small>
-          </span>
-        </a>
-
-        <form class="search" role="search" aria-label="Recherche de produits">
-          <input type="text" placeholder="Rechercher un produit..." aria-label="Rechercher un produit">
-          <button type="submit" aria-label="Lancer la recherche">
-            <i class="fa fa-search" aria-hidden="true"></i>
-          </button>
-        </form>
-
-        <div class="icons">
-
-          <i class="fa fa-store" role="button" tabindex="0" aria-label="Nos boutiques"></i>
-
-          <a href="login.html" aria-label="Mon compte">
-            <i class="fa fa-user" aria-hidden="true"></i>
-          </a>
-
-          <a href="tel:+22899980094" aria-label="Nous appeler">
-            <i class="fa fa-phone" aria-hidden="true"></i>
-          </a>
-
-          <!-- PANIER -->
-          <div class="cart-icon" id="openCart" role="button" tabindex="0" aria-label="Ouvrir le panier">
-            <i class="fa fa-cart-shopping" aria-hidden="true"></i>
-            <span class="cart-badge" id="cartCount">3</span>
-          </div>
-
-          <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
-            <i class="fa fa-bars" aria-hidden="true"></i>
-          </button>
-
-        </div>
-
-      </div>
+  <!-- ACCUEIL -->
+  <section class="screen hero" id="home">
+    <div class="hero-content reveal">
+      <div class="eyebrow">Une journée, une personne, mille émotions</div>
+      <h1 id="heroName"></h1>
+      <div class="hero-heart" aria-hidden="true">♥</div>
+      <p class="hero-subtitle">
+        Aujourd'hui, le monde a une raison de sourire un peu plus...
+      </p>
+      <button class="btn" id="startButton" type="button">
+        Découvrir ma surprise ♥
+      </button>
+      <div class="small-note" id="birthdayNote"></div>
     </div>
-
-    <nav class="category-nav" id="categoryNav" aria-label="Catégories de produits">
-      <div class="category-container">
-
-        <a href="index.html"><div class="category">Accueil</div></a>
-        <a href="Categories.html"><div class="category">Ordinateurs</div></a>
-        <a href="Categories.html"><div class="category">TV</div></a>
-        <a href="Categories.html"><div class="category">Mode</div></a>
-        <a href="Categories.html"><div class="category">Chaussures</div></a>
-        <a href="Categories.html"><div class="category">Maison</div></a>
-        <a href="Categories.html"><div class="category">Beauté</div></a>
-        <a href="Categories.html"><div class="category">Gaming</div></a>
-        <a href="Categories.html"><div class="category">Sport</div></a>
-        <a href="Categories.html"><div class="category">Accessoires</div></a>
-
-      </div>
-    </nav>
-
-  </header>
-
-
-  <!-- ================= HERO SLIDER ================= -->
-  <section class="hero" aria-label="Mises en avant">
-
-    <div class="slide active">
-      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Nouveaux laptops puissants">
-      <div class="slide-text">
-        <h2>Nouveaux laptops puissants</h2>
-      </div>
-    </div>
-
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="Offres smartphones 2026">
-      <div class="slide-text">
-        <h2>Offres smartphones 2026</h2>
-      </div>
-    </div>
-
-    <div class="slide">
-      <img src="2.jpg" alt="Nouvelle collection TV">
-      <div class="slide-text">
-        <h2>Offres smartphones 2026</h2>
-      </div>
-    </div>
-
   </section>
 
+  <!-- LETTRE -->
+  <section class="section hidden-section" id="letterSection">
+    <div class="reveal">
+      <div class="eyebrow">Quelques mots venus du cœur</div>
+      <h2 class="section-title">Ma lettre pour toi</h2>
+      <p class="section-description">
+        Parce que certaines choses méritent d'être écrites...
+      </p>
 
-  <!-- ================= PANIER LATÉRAL ================= -->
-  <div class="cart-overlay" id="cartOverlay"></div>
-
-  <aside class="cart-sidebar" id="cartSidebar" aria-label="Panier d'achat">
-
-    <div class="cart-header">
-      <h2>Mon Panier</h2>
-      <i class="fa fa-xmark close-cart" id="closeCart" role="button" tabindex="0" aria-label="Fermer le panier"></i>
+      <article class="letter">
+        <h2 id="letterGreeting"></h2>
+        <div id="letterContent"></div>
+        <div class="signature" id="letterSignature"></div>
+      </article>
     </div>
+  </section>
 
-    <div class="cart-content">
-
-      <div class="cart-item" data-price="1250">
-        <img src="https://picsum.photos/100/100?201" alt="Samsung OLED 65 pouces">
-        <div class="cart-item-info">
-          <h4>Samsung OLED 65"</h4>
-          <p class="cart-price">1250 €</p>
-          <div class="quantity-box">
-            <button class="qty-btn minus" aria-label="Diminuer la quantité"><i class="fa fa-minus"></i></button>
-            <span class="qty">1</span>
-            <button class="qty-btn plus" aria-label="Augmenter la quantité"><i class="fa fa-plus"></i></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="cart-item" data-price="980">
-        <img src="https://picsum.photos/100/100?202" alt="LG Smart TV 55 pouces">
-        <div class="cart-item-info">
-          <h4>LG Smart TV 55"</h4>
-          <p class="cart-price">980 €</p>
-          <div class="quantity-box">
-            <button class="qty-btn minus" aria-label="Diminuer la quantité"><i class="fa fa-minus"></i></button>
-            <span class="qty">1</span>
-            <button class="qty-btn plus" aria-label="Augmenter la quantité"><i class="fa fa-plus"></i></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="cart-item" data-price="740">
-        <img src="https://picsum.photos/100/100?204" alt="Hisense UHD TV">
-        <div class="cart-item-info">
-          <h4>Hisense UHD TV</h4>
-          <p class="cart-price">740 €</p>
-          <div class="quantity-box">
-            <button class="qty-btn minus" aria-label="Diminuer la quantité"><i class="fa fa-minus"></i></button>
-            <span class="qty">1</span>
-            <button class="qty-btn plus" aria-label="Augmenter la quantité"><i class="fa fa-plus"></i></button>
-          </div>
-        </div>
-      </div>
-
+  <!-- ALBUM PHOTO ET VIDÉO -->
+  <section class="section hidden-section" id="memories">
+    <div class="reveal">
+      <div class="eyebrow">Quelques instants précieux</div>
+      <h2 class="section-title">Nos souvenirs en mouvement</h2>
+      <p class="section-description">
+        Des photos, des vidéos, des sourires et des moments qui racontent notre histoire.
+        <br>Prends ton temps... chaque souvenir a sa petite place ici.
+      </p>
+      <div class="gallery" id="gallery"></div>
     </div>
+  </section>
 
-    <div class="cart-footer">
+  <!-- COMPTEUR -->
+  <section class="section hidden-section" id="counterSection">
+    <div class="reveal">
+      <div class="eyebrow">Depuis que nos chemins se sont croisés</div>
+      <h2 class="section-title">Notre petite histoire</h2>
+      <p class="section-description">
+        Chaque jour est une nouvelle occasion de créer un souvenir.
+      </p>
+      <div class="counter" id="counter"></div>
+      <p class="section-description">
+        Et j'espère qu'il nous reste encore tellement de beaux moments à vivre ensemble. ❤️
+      </p>
+    </div>
+  </section>
 
-      <div class="cart-total">
-        <span>Articles :</span>
-        <span id="totalItems">3</span>
-      </div>
-
-      <div class="cart-total">
-        <span>Total :</span>
-        <span id="totalPrice">2970 €</span>
-      </div>
-
-      <button class="checkout-btn" id="checkoutBtn">
-        <i class="fa fa-bag-shopping" aria-hidden="true"></i>
-        Passer la commande
+  <!-- SURPRISE FINALE -->
+  <section class="screen hidden-section" id="finalSection">
+    <div class="reveal">
+      <div class="eyebrow">Et si je pouvais te souhaiter encore une chose...</div>
+      <h2 class="section-title">Pour toujours, un peu plus...</h2>
+      <div class="final-heart" aria-hidden="true">♥</div>
+      <p class="final-message" id="finalMessage"></p>
+      <div class="final-signature" id="finalSignature"></div>
+      <button class="btn" id="celebrateButton" type="button">
+        Un dernier câlin virtuel ❤️
       </button>
-
     </div>
+  </section>
 
-  </aside>
-
-
-  <!-- ================= MAIN CONTENT ================= -->
-  <main>
-
-    <!-- PRODUITS -->
-    <section class="section" aria-labelledby="products-title">
-      <h1 id="products-title">NOS PRODUITS</h1>
-
-      <div class="filters" role="tablist" aria-label="Filtrer les produits">
-        <button class="active" role="tab" aria-selected="true">Tous</button>
-        <button role="tab" aria-selected="false">Catégories</button>
-        <button role="tab" aria-selected="false">État</button>
-        <button role="tab" aria-selected="false">Plus récents</button>
-      </div>
-
-      <div class="products">
-
-        <div class="product">
-          <img src="1.jpg" alt="Laptop Pro">
-          <div class="product-body">
-            <h4>Laptop Pro</h4>
-            <div class="desc">PC haute performance</div>
-            <div class="state">Neuf</div>
-            <div class="price">850 €</div>
-            <div class="actions">
-              <a href="details.html" aria-label="Voir le produit"><i class="fa fa-eye"></i></a>
-              <i class="fa fa-heart" role="button" tabindex="0" aria-label="Ajouter aux favoris"></i>
-              <button class="btn-add">Ajouter</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product">
-          <img src="2.jpg" alt="Laptop Pro">
-          <div class="product-body">
-            <h4>Laptop Pro</h4>
-            <div class="desc">PC haute performance</div>
-            <div class="state">Neuf</div>
-            <div class="price">850 €</div>
-            <div class="actions">
-              <a href="details.html" aria-label="Voir le produit"><i class="fa fa-eye"></i></a>
-              <i class="fa fa-heart" role="button" tabindex="0" aria-label="Ajouter aux favoris"></i>
-              <button class="btn-add">Ajouter</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product">
-          <img src="3.jpg" alt="Laptop Pro">
-          <div class="product-body">
-            <h4>Laptop Pro</h4>
-            <div class="desc">PC haute performance</div>
-            <div class="state">Neuf</div>
-            <div class="price">850 €</div>
-            <div class="actions">
-              <a href="details.html" aria-label="Voir le produit"><i class="fa fa-eye"></i></a>
-              <i class="fa fa-heart" role="button" tabindex="0" aria-label="Ajouter aux favoris"></i>
-              <button class="btn-add">Ajouter</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product">
-          <img src="4.jpg" alt="Laptop Pro">
-          <div class="product-body">
-            <h4>Laptop Pro</h4>
-            <div class="desc">PC haute performance</div>
-            <div class="state">Neuf</div>
-            <div class="price">850 €</div>
-            <div class="actions">
-              <a href="details.html" aria-label="Voir le produit"><i class="fa fa-eye"></i></a>
-              <i class="fa fa-heart" role="button" tabindex="0" aria-label="Ajouter aux favoris"></i>
-              <button class="btn-add">Ajouter</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="product">
-          <img src="5.jpg" alt="Laptop Pro">
-          <div class="product-body">
-            <h4>Laptop Pro</h4>
-            <div class="desc">PC haute performance</div>
-            <div class="state">Neuf</div>
-            <div class="price">850 €</div>
-            <div class="actions">
-              <a href="details.html" aria-label="Voir le produit"><i class="fa fa-eye"></i></a>
-              <i class="fa fa-heart" role="button" tabindex="0" aria-label="Ajouter aux favoris"></i>
-              <button class="btn-add">Ajouter</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- répéter jusqu'à 15 produits : structure identique, 5 par ligne sur desktop -->
-
-      </div>
-
-      <div class="more">
-        <button>Voir plus</button>
-      </div>
-
-    </section>
-
-
-    <!-- ================= CONTACT ================= -->
-    <section class="contact-section" aria-labelledby="contact-title">
-
-      <div class="contact-wrapper">
-
-        <div class="contact-left">
-
-          <span class="contact-mini-title">CONTACTEZ-NOUS</span>
-
-          <h2 id="contact-title">Parlons de votre prochain projet</h2>
-
-          <p class="contact-description">
-            Notre équipe est disponible pour répondre à vos questions,
-            vous accompagner dans vos achats et vous offrir une assistance rapide.
-          </p>
-
-          <div class="contact-cards">
-
-            <div class="contact-card">
-              <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
-              <div>
-                <h4>Adresse</h4>
-                <p>Lomé, Togo</p>
-              </div>
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
-              <div>
-                <h4>Téléphone</h4>
-                <p>+228 90 00 00 00</p>
-              </div>
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
-              <div>
-                <h4>Email</h4>
-                <p>contact@novasys.com</p>
-              </div>
-            </div>
-
-            <div class="contact-card">
-              <div class="contact-card-icon"><i class="fa-solid fa-clock"></i></div>
-              <div>
-                <h4>Horaires</h4>
-                <p>Lun - Sam : 08h00 - 18h00</p>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="contact-socials">
-            <a class="social" href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-            <a class="social" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a class="social" href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-            <a class="social" href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          </div>
-
-        </div>
-
-        <div class="contact-right">
-
-          <div class="map-box">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d317132.7356935613!2d0.987!3d6.172!2m3!1f0!2f0!3f0!2f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1021584e4f0b851f%3A0x7b6f4f5d4f7d2f6!2sLom%C3%A9%2C%20Togo!5e0!3m2!1sfr!2stg!4v1710000000000!5m2!1sfr!2stg"
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              title="Localisation NovaSys-Solution à Lomé">
-            </iframe>
-          </div>
-
-          <div class="floating-contact">
-            <h3>Besoin d'aide ?</h3>
-            <p>Notre support est disponible 24h/24 pour vous répondre rapidement.</p>
-            <button>Nous écrire</button>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- ================= FOOTER ================= -->
   <footer class="footer">
-
-    <div class="footer-container">
-
-      <div class="footer-col">
-        <div class="footer-logo">
-          <img src="logo.png" alt="Logo NovaSys-Solution">
-          <span>NovaSys-Solution</span>
-        </div>
-        <p>
-          Solution moderne de gestion et e-commerce.
-          Performance, simplicité et innovation au service de votre entreprise.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h3>Liens rapides</h3>
-        <a href="Acceuil.html">Accueil</a>
-        <a href="Categories.html">Produits</a>
-        <a href="Categories.html">Catégories</a>
-        <a href="#">Promotions</a>
-      </div>
-
-      <div class="footer-col">
-        <h3>Support</h3>
-        <a href="#">Centre d'aide</a>
-        <a href="#">Contact</a>
-        <a href="#">FAQ</a>
-        <a href="#">Conditions</a>
-      </div>
-
-      <div class="footer-col">
-        <h3>Contact</h3>
-        <p><i class="fa fa-envelope"></i> support@novasys.com</p>
-        <p><i class="fa fa-phone"></i> +228 99 98 00 94</p>
-
-        <div class="socials">
-          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="https://wa.me/22899980094" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      © 2026 NovaSys-Solution - Tous droits réservés
-    </div>
-
+    CRÉÉ AVEC AMOUR · RIEN QUE POUR TOI ♥
   </footer>
 
-
   <script>
-    /* ================= SLIDER ================= */
-    let currentSlide = 0;
-    const slides = document.querySelectorAll(".slide");
+    /* =====================================================
+       PERSONNALISATION : MODIFIE LES INFORMATIONS CI-DESSOUS
+       ===================================================== */
 
-    setInterval(() => {
-      slides[currentSlide].classList.remove("active");
-      currentSlide = (currentSlide + 1) % slides.length;
-      slides[currentSlide].classList.add("active");
-    }, 4000);
+    const CONFIG = {
+      // Prénoms et surnoms
+      herName: "Sadia",
+      myName: "Rayane",
+      nickname: "Mon coeur",
 
-    /* ================= PANIER LATÉRAL ================= */
-    const openCart = document.getElementById("openCart");
-    const closeCart = document.getElementById("closeCart");
-    const cartSidebar = document.getElementById("cartSidebar");
-    const cartOverlay = document.getElementById("cartOverlay");
+      // Dates au format AAAA-MM-JJ
+      birthday: "2007-12-12",
+      relationshipDate: "2026-04-15",
 
-    function toggleCart(open) {
-      cartSidebar.classList.toggle("active", open);
-      cartOverlay.classList.toggle("active", open);
-      document.body.classList.toggle("cart-open", open);
-    }
+      // Texte de la lettre : un élément = un paragraphe
+      letter: [
+        `Aujourd'hui, je ne célèbre pas seulement ta naissance.
+Je célèbre aussi la chance que j'ai de t'avoir dans ma vie.
+Le monde a accueilli une personne merveilleuse ce jour-là,
+et moi, j'ai eu le bonheur de croiser son chemin.`,
 
-    openCart.addEventListener("click", () => toggleCart(true));
-    closeCart.addEventListener("click", () => toggleCart(false));
-    cartOverlay.addEventListener("click", () => toggleCart(false));
+        `Je ne prétendrai pas que les mots suffisent à exprimer
+tout ce que je ressens pour toi. Mais je veux que tu saches
+combien ta présence, ton sourire et ta façon d'être
+rendent mes journées plus belles.`,
 
-    document.getElementById("checkoutBtn").addEventListener("click", () => {
-      window.location.href = "Paniers.html";
-    });
+        `Je te souhaite une année remplie de bonheur, de réussite,
+de santé, de paix et de rêves qui deviennent réalité.
+Que la vie te réserve mille raisons de sourire et qu'elle
+te protège dans chacun de tes pas.`,
 
-    /* ================= GESTION QUANTITÉ ================= */
-    document.querySelectorAll(".plus").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const cartItem = btn.closest(".cart-item");
-        const qtyElement = cartItem.querySelector(".qty");
-        qtyElement.innerText = parseInt(qtyElement.innerText) + 1;
-        updateCart();
-      });
-    });
+        `Et pour ma part, j'espère continuer à être présent dans
+tes beaux moments, mais aussi dans les jours moins faciles.
+J'espère apprendre encore à te connaître, rire avec toi,
+te soutenir et construire de jolis souvenirs à tes côtés.`,
 
-    document.querySelectorAll(".minus").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const cartItem = btn.closest(".cart-item");
-        const qtyElement = cartItem.querySelector(".qty");
-        let qty = parseInt(qtyElement.innerText);
-        if (qty > 1) {
-          qtyElement.innerText = qty - 1;
-          updateCart();
+        `Aujourd'hui, c'est ton jour.
+Alors profite de chaque seconde, souris autant que possible
+et n'oublie jamais à quel point tu es précieuse.`
+      ],
+
+      // Déclaration finale
+      finalMessage: `Je ne sais pas tout ce que demain nous réserve,
+mais je sais une chose : parmi les rencontres que la vie
+m'a offertes, la tienne occupe une place toute particulière.
+
+Je ne te promets pas une histoire parfaite.
+Je te souhaite simplement une histoire vraie,
+faite de complicité, de respect, de rires,
+de tendresse et de beaux lendemains.
+
+Joyeux anniversaire, mon amour.
+Aujourd'hui, demain et chaque fois que la vie nous en donnera
+l'occasion, je serai heureux de te rappeler combien tu comptes
+pour moi.`,
+
+      /*
+        SOUVENIRS : mélange librement photos et vidéos.
+
+        PHOTO :
+        {
+          type: "photo",
+          file: "photos/nom-photo.jpg",
+          caption: "Ta légende"
         }
-      });
-    });
 
-    /* ================= TOTAL PANIER ================= */
-    function updateCart() {
-      const cartItems = document.querySelectorAll(".cart-item");
-      let total = 0;
-      let totalItems = 0;
+        VIDÉO :
+        {
+          type: "video",
+          file: "videos/nom-video.mp4",
+          poster: "thumbnails/apercu-video.jpg", // facultatif
+          caption: "Ta légende"
+        }
 
-      cartItems.forEach(item => {
-        const price = parseInt(item.dataset.price);
-        const qty = parseInt(item.querySelector(".qty").innerText);
-        total += price * qty;
-        totalItems += qty;
-      });
+        Pour ajouter un souvenir, copie un objet et colle-le
+        dans la liste en séparant les objets par une virgule.
+      */
+      memories: [
+         {
+          type: "video",
+          file: "1.mp4",
+          poster: "thumbnails/video1.jpg",
+          caption: "Ce moment où nous avons tellement ri..."
+        },
+        {
+          type: "photo",
+          file: "22.jpeg",
+          caption: "Un sourire que je n'oublierai jamais ❤️"
+        },
+        {
+          type: "video",
+          file: "3.mp4",
+          poster: "thumbnails/video1.jpg",
+          caption: "Ce moment où nous avons tellement ri..."
+        }
+      ]
+    };
 
-      document.getElementById("totalPrice").innerText = total + " €";
-      document.getElementById("totalItems").innerText = totalItems;
-      document.getElementById("cartCount").innerText = totalItems;
+    /* =====================================================
+       INITIALISATION DE LA PAGE
+       ===================================================== */
+
+    document.title = `Joyeux anniversaire ${CONFIG.herName} ❤️`;
+
+    document.getElementById("heroName").textContent = CONFIG.herName;
+    document.getElementById("letterGreeting").textContent =
+      `À toi, ${CONFIG.nickname}...`;
+    document.getElementById("letterSignature").textContent =
+      `Avec tout mon amour, ${CONFIG.myName}`;
+    document.getElementById("finalSignature").textContent = CONFIG.myName;
+    document.getElementById("finalMessage").textContent = CONFIG.finalMessage;
+
+    // Affiche la date d'anniversaire configurée.
+    function formatBirthday(dateString) {
+      const date = new Date(`${dateString}T12:00:00`);
+
+      if (Number.isNaN(date.getTime())) return "";
+
+      return new Intl.DateTimeFormat("fr-FR", {
+        day: "numeric",
+        month: "long"
+      }).format(date);
     }
 
-    updateCart();
+    const birthdayText = formatBirthday(CONFIG.birthday);
+    document.getElementById("birthdayNote").textContent =
+      birthdayText ? `LE ${birthdayText.toLocaleUpperCase("fr-FR")} · UNE PENSÉE RIEN QUE POUR TOI` : "";
 
-    /* ================= MENU MOBILE (recherche + catégories) ================= */
-    const menuToggle = document.getElementById("menuToggle");
-    const search = document.querySelector(".search");
-    const categoryNav = document.getElementById("categoryNav");
+    /* =====================================================
+       CONSTRUCTION DE LA LETTRE
+       ===================================================== */
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = search.classList.toggle("mobile-open");
-      categoryNav.classList.toggle("mobile-open");
-      menuToggle.querySelector("i").className = isOpen ? "fa fa-xmark" : "fa fa-bars";
-      menuToggle.setAttribute("aria-expanded", isOpen);
+    const letterContent = document.getElementById("letterContent");
+
+    CONFIG.letter.forEach((paragraph, index) => {
+      const p = document.createElement("p");
+      p.textContent = paragraph.trim();
+
+      if (index === CONFIG.letter.length - 1) {
+        p.classList.add("emphasis");
+      }
+
+      letterContent.appendChild(p);
     });
 
-    /* Empêche l'envoi réel du formulaire de recherche (pas de backend ici) */
-    document.querySelector(".search").addEventListener("submit", e => e.preventDefault());
-  </script>
+    /* =====================================================
+       GALERIE MULTIMÉDIA : PHOTOS + VIDÉOS
+       ===================================================== */
 
+    const gallery = document.getElementById("gallery");
+
+    CONFIG.memories.forEach((memory) => {
+      const card = document.createElement("article");
+      card.className = "memory-card";
+
+      let media;
+
+      if (memory.type === "video") {
+        media = document.createElement("video");
+        media.controls = true;
+        media.preload = "metadata";
+        media.playsInline = true;
+        media.setAttribute("aria-label", memory.caption || "Souvenir vidéo");
+
+        if (memory.poster) {
+          media.poster = memory.poster;
+        }
+
+        // Le format MP4/H.264 est recommandé pour une bonne compatibilité.
+        const source = document.createElement("source");
+        source.src = memory.file;
+        source.type = "video/mp4";
+        media.appendChild(source);
+
+        media.appendChild(
+          document.createTextNode("Votre navigateur ne peut pas lire cette vidéo.")
+        );
+      } else {
+        media = document.createElement("img");
+        media.src = memory.file;
+        media.alt = memory.caption || "Un souvenir précieux";
+        media.loading = "lazy";
+      }
+
+      media.classList.add("memory-media");
+
+      const caption = document.createElement("p");
+      caption.className = "memory-caption";
+      caption.textContent = memory.caption || "Un joli souvenir ❤️";
+
+      const typeLabel = document.createElement("span");
+      typeLabel.className = "memory-type";
+      typeLabel.textContent = memory.type === "video" ? "▶ Souvenir vidéo" : "♡ Souvenir photo";
+
+      card.appendChild(media);
+      card.appendChild(caption);
+      card.appendChild(typeLabel);
+      gallery.appendChild(card);
+    });
+
+    /* =====================================================
+       COMPTEUR DEPUIS LE DÉBUT DE VOTRE RELATION
+       ===================================================== */
+
+    function updateCounter() {
+      const counter = document.getElementById("counter");
+      const start = new Date(`${CONFIG.relationshipDate}T00:00:00`);
+      const now = new Date();
+
+      if (Number.isNaN(start.getTime()) || start > now) {
+        counter.textContent = "Vérifie la date de début de votre relation dans CONFIG.";
+        return;
+      }
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+
+      if (days < 0) {
+        months--;
+        const lastDayPreviousMonth = new Date(
+          now.getFullYear(), now.getMonth(), 0
+        ).getDate();
+        days += lastDayPreviousMonth;
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      const values = [
+        [years, "ANNÉES"],
+        [months, "MOIS"],
+        [days, "JOURS"]
+      ];
+
+      counter.replaceChildren();
+
+      values.forEach(([value, label]) => {
+        const item = document.createElement("div");
+        item.className = "counter-item";
+
+        const strong = document.createElement("strong");
+        strong.textContent = value;
+
+        const span = document.createElement("span");
+        span.textContent = label;
+
+        item.append(strong, span);
+        counter.appendChild(item);
+      });
+    }
+
+    updateCounter();
+
+    /* =====================================================
+       OUVERTURE DE L'EXPÉRIENCE
+       ===================================================== */
+
+    let experienceStarted = false;
+
+    function startExperience() {
+      if (experienceStarted) return;
+      experienceStarted = true;
+
+      const sectionIds = [
+        "letterSection",
+        "memories",
+        "counterSection",
+        "finalSection"
+      ];
+
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        section.classList.remove("hidden-section");
+        section.style.display = id === "finalSection" ? "flex" : "block";
+        section.classList.add("reveal");
+      });
+
+      setTimeout(() => {
+        document.getElementById("letterSection").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 150);
+    }
+
+    document.getElementById("startButton").addEventListener("click", startExperience);
+
+    /* =====================================================
+       CŒURS FLOTTANTS
+       ===================================================== */
+
+    const particles = document.getElementById("particles");
+
+    function createHeart() {
+      const heart = document.createElement("span");
+      heart.className = "particle";
+      heart.textContent = Math.random() > 0.5 ? "♥" : "♡";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${12 + Math.random() * 22}px`;
+      heart.style.animationDuration = `${6 + Math.random() * 8}s`;
+
+      particles.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 15000);
+    }
+
+    setInterval(createHeart, 650);
+
+    /* =====================================================
+       SURPRISE FINALE
+       ===================================================== */
+
+    function celebrate() {
+      for (let i = 0; i < 65; i++) {
+        setTimeout(createHeart, i * 45);
+      }
+
+      document.getElementById("finalSection").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+    document.getElementById("celebrateButton").addEventListener("click", celebrate);
+  </script>
 </body>
 </html>
